@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="my">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>hanhtun34 — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Noto+Sans+Myanmar:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f2ec; --panel:#fffdf8; --ink:#191c17; --muted:#5c6257;
+    --line:#ddd8ca; --accent:#1d7a4f; --accent-ink:#ffffff; --amber:#b97a12;
+    --chip:#ece8db; --shadow:0 10px 30px rgba(25,28,23,.08);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#10130f; --panel:#181c16; --ink:#eef0e6; --muted:#a7ad9c;
+      --line:#2b3128; --accent:#3fae74; --accent-ink:#0c120d; --amber:#e0a63f;
+      --chip:#22281f; --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Archivo","Noto Sans Myanmar",system-ui,sans-serif;
+    line-height:1.65;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px 64px}
+
+  /* ---------- hero ---------- */
+  header{padding:52px 0 8px;position:relative}
+  .toprow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .handle{font-family:ui-monospace,Menlo,monospace;font-size:.95rem;color:var(--muted)}
+  .handle b{color:var(--ink)}
+  .lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--panel)}
+  .lang button{
+    border:0;background:transparent;color:var(--muted);cursor:pointer;
+    font:inherit;font-size:.85rem;font-weight:700;padding:8px 16px;min-height:36px;
+  }
+  .lang button.on{background:var(--accent);color:var(--accent-ink)}
+  h1{
+    font-size:clamp(2.2rem,6.5vw,4rem);line-height:1.38;font-weight:900;
+    margin:26px 0 14px;letter-spacing:-.01em;max-width:14ch;
+  }
+  h1 .hl{color:var(--accent)}
+  .lede{font-size:1.08rem;color:var(--muted);max-width:62ch;margin:0 0 26px}
+  .stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .stat{
+    background:var(--panel);border:1px solid var(--line);border-radius:14px;
+    padding:10px 16px;box-shadow:var(--shadow);
+  }
+  .stat b{font-size:1.35rem;display:block;line-height:1.2}
+  .stat span{font-size:.82rem;color:var(--muted)}
+  .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;min-height:44px;
+    padding:10px 20px;border-radius:999px;font-weight:700;text-decoration:none;
+    border:1px solid var(--line);color:var(--ink);background:var(--panel);
+  }
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+
+  /* ---------- filters ---------- */
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin:40px 0 20px}
+  .filters button{
+    font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;min-height:40px;
+    padding:8px 18px;border-radius:999px;border:1px solid var(--line);
+    background:var(--panel);color:var(--muted);
+  }
+  .filters button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+  /* ---------- cards ---------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+  @media (max-width:420px){.grid{grid-template-columns:1fr}}
+  .card{
+    background:var(--panel);border:1px solid var(--line);border-radius:20px;
+    overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;
+  }
+  .card[hidden]{display:none}
+  .scene{height:150px;position:relative}
+  .scene svg{width:100%;height:100%;display:block}
+  .badge{
+    position:absolute;top:12px;left:12px;font-size:.75rem;font-weight:700;
+    padding:4px 11px;border-radius:999px;background:rgba(10,14,10,.72);color:#fff;
+    backdrop-filter:blur(4px);
+  }
+  .badge.live{background:var(--accent);color:var(--accent-ink)}
+  .badge.soon{background:var(--amber);color:#fff}
+  .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .body h2{margin:0;font-size:1.3rem;font-weight:900}
+  .body p{margin:0;color:var(--muted);font-size:.96rem}
+  .feats{margin:4px 0 0;padding:0;list-style:none;font-size:.9rem}
+  .feats li{padding-left:20px;position:relative;margin:3px 0}
+  .feats li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:900}
+  .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:12px}
+  .tag{
+    font-family:ui-monospace,Menlo,monospace;font-size:.72rem;
+    background:var(--chip);color:var(--muted);padding:3px 9px;border-radius:999px;
+  }
+  .open{
+    margin-top:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:44px;border-radius:12px;font-weight:700;text-decoration:none;
+    background:var(--accent);color:var(--accent-ink);
+  }
+  .open.disabled{background:var(--chip);color:var(--muted);pointer-events:none}
+
+  /* ---------- roadmap ---------- */
+  section.road{margin-top:56px}
+  section.road h2{font-size:1.7rem;font-weight:900;margin:0 0 6px}
+  section.road .sub{color:var(--muted);margin:0 0 20px}
+  .steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .steps li{
+    display:flex;gap:16px;align-items:flex-start;background:var(--panel);
+    border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow);
+  }
+  .num{
+    flex:0 0 auto;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+    background:var(--accent);color:var(--accent-ink);font-weight:900;
+  }
+  .steps li.warn .num{background:var(--amber);color:#fff}
+  .steps h3{margin:2px 0 2px;font-size:1.05rem}
+  .steps p{margin:0;color:var(--muted);font-size:.93rem}
+  .done{color:var(--accent);font-weight:700}
+
+  footer{
+    margin-top:56px;padding-top:24px;border-top:1px solid var(--line);
+    color:var(--muted);font-size:.9rem;display:flex;justify-content:space-between;
+    gap:12px;flex-wrap:wrap;
+  }
+  footer a{color:var(--accent);font-weight:700;text-decoration:none;padding:6px 0}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="toprow">
+      <div class="handle">github.com/<b>hanhtun34</b></div>
+      <div class="lang" role="group" aria-label="Language">
+        <button id="lang-my" class="on" type="button">မြန်မာ</button>
+        <button id="lang-en" type="button">English</button>
+      </div>
+    </div>
+    <h1 data-my="ဖုန်းတစ်လုံးတည်းနဲ့ <span class='hl'>တည်ဆောက်ထားတဲ့</span> project များ"
+        data-en="Projects built from <span class='hl'>a single phone</span>"></h1>
+    <p class="lede"
+       data-my="3D ကမ္ဘာတွေ၊ encryption tool တွေနဲ့ AI app တွေကို ဖုန်းပေါ်မှာပဲ ဒီဇိုင်းဆွဲ၊ စမ်းသပ်၊ upgrade လုပ်နေပါတယ်။ အောက်မှာ project အားလုံးကို တစ်နေရာတည်း စုပြထားပါတယ် — live ဖြစ်နေတာတွေကို တန်းဖွင့်ကြည့်လို့ရပါတယ်။"
+       data-en="3D worlds, encryption tools and AI apps — designed, tested and upgraded entirely on a phone. Everything lives in one place below, and the live ones open right away."></p>
+    <div class="stats">
+      <div class="stat"><b>7</b><span data-my="Project စုစုပေါင်း" data-en="Projects"></span></div>
+      <div class="stat"><b>1</b><span data-my="GitHub Pages မှာ live" data-en="Live on GitHub Pages"></span></div>
+      <div class="stat"><b>3</b><span data-my="3D ကမ္ဘာ" data-en="3D worlds"></span></div>
+      <div class="stat"><b>2</b><span data-my="Privacy tool" data-en="Privacy tools"></span></div>
+    </div>
+    <div class="cta">
+      <a class="btn primary" href="https://hanhtun34.github.io/Forest-1/" target="_blank" rel="noopener"
+         data-my="🌳 Forest ကို ဖွင့်ကြည့်ရန်" data-en="🌳 Open Forest"></a>
+      <a class="btn" href="https://github.com/hanhtun34" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </header>
+
+  <nav class="filters" aria-label="Filter projects">
+    <button type="button" class="on" data-filter="all" data-my="အားလုံး" data-en="All"></button>
+    <button type="button" data-filter="3d" data-my="3D ကမ္ဘာများ" data-en="3D Worlds"></button>
+    <button type="button" data-filter="tools" data-my="Privacy Tools" data-en="Privacy Tools"></button>
+    <button type="button" data-filter="ai" data-my="AI Apps" data-en="AI Apps"></button>
+  </nav>
+
+  <main class="grid" id="grid"></main>
+
+  <section class="road">
+    <h2 data-my="GitHub Pages တင်ရန် အစီအစဉ်" data-en="Publishing plan for GitHub Pages"></h2>
+    <p class="sub"
+       data-my="ဘယ် project ကို ဘယ်အစဉ်နဲ့ public တင်မလဲဆိုတဲ့ လမ်းပြမြေပုံပါ။"
+       data-en="The order these projects go public, and why."></p>
+    <ol class="steps">
+      <li>
+        <div class="num">1</div>
+        <div>
+          <h3><span data-my="Portfolio စာမျက်နှာ" data-en="Portfolio page"></span> · <span class="done" data-my="ဒီစာမျက်နှာ ✓" data-en="this page ✓"></span></h3>
+          <p data-my="Project အားလုံးကို link တစ်ခုတည်းနဲ့ share လုပ်နိုင်အောင် အရင်ဆုံး တည်ဆောက်ထားပါတယ်။"
+             data-en="One link that shows everything — built first so every later project has a home."></p>
+        </div>
+      </li>
+      <li>
+        <div class="num">2</div>
+        <div>
+          <h3>File Vault + Age Unlock</h3>
+          <p data-my="Static tool တွေမို့ Pages မှာ အပြည့်အဝ အလုပ်လုပ်ပါတယ်။ တခြားသူတွေအတွက်လည်း တကယ် အသုံးဝင်တဲ့ privacy tool တွေပါ။"
+             data-en="Fully static, so they run perfectly on Pages — and genuinely useful privacy tools for anyone."></p>
+        </div>
+      </li>
+      <li>
+        <div class="num">3</div>
+        <div>
+          <h3>House Builder</h3>
+          <p data-my="3D builder ကို လူတိုင်း စမ်းကြည့်လို့ရအောင် တင်ပါမယ်။ Server မှာ design သိမ်းတဲ့ feature ကတော့ Pages မှာ မရဘဲ ဖုန်းထဲမှာပဲ သိမ်းရပါမယ်။"
+             data-en="A 3D builder anyone can try. Server-saved designs won't carry over — saving stays on-device."></p>
+        </div>
+      </li>
+      <li class="warn">
+        <div class="num">!</div>
+        <div>
+          <h3 data-my="3D City World — သတိနဲ့ တင်ရန်" data-en="3D City World — publish with care"></h3>
+          <p data-my="တကယ့်မြို့ကို အခြေခံထားတာမို့ public မတင်ခင် ကိုယ်ပိုင်အချက်အလက်တွေ ဖယ်ရှား/ရွှေ့ပြောင်းပြီးမှ တင်သင့်ပါတယ်။ လောလောဆယ် private ထားပါတယ်။"
+             data-en="Modelled on a real town, so personal details must be removed or moved before any public release. Private for now."></p>
+        </div>
+      </li>
+      <li class="warn">
+        <div class="num">✕</div>
+        <div>
+          <h3 data-my="AI Studio + Agent Studio — public မတင်ပါ" data-en="AI Studio + Agent Studio — staying private"></h3>
+          <p data-my="Server လိုအပ်ပြီး API key တွေ သိမ်းထားတာမို့ public တင်လို့ မရပါဘူး။ ကိုယ်ပိုင်အသုံးအတွက်ပဲ ထားပါတယ်။"
+             data-en="They need a server and hold API keys, so they can't go public. Personal use only."></p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <footer>
+    <span data-my="ဖုန်းပေါ်မှာပဲ တည်ဆောက်ထားသည် · ၂၀၂၆" data-en="Built entirely on a phone · 2026"></span>
+    <a href="https://github.com/hanhtun34" target="_blank" rel="noopener">github.com/hanhtun34 ↗</a>
+  </footer>
+</div>
+
+<script>
+var SCENES = {
+  forest:
+    '<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+    '<rect width="400" height="150" fill="#0e2a1c"/><circle cx="330" cy="34" r="17" fill="#f2d38a"/>' +
+    '<path d="M0 118 Q90 92 180 110 T400 104 V150 H0Z" fill="#16402a"/>' +
+    '<g fill="#1f6b43"><path d="M40 118 L62 58 L84 118Z"/><path d="M96 122 L124 44 L152 122Z"/>' +
+    '<path d="M250 120 L276 52 L302 120Z"/><path d="M310 124 L334 66 L358 124Z"/></g>' +
+    '<g fill="#2e9e63"><path d="M150 126 L172 70 L194 126Z"/><path d="M196 128 L216 80 L236 128Z"/></g>' +
+    '<path d="M205 150 Q212 118 204 96" stroke="#7fd4e8" stroke-width="7" fill="none" stroke-linecap="round"/>' +
+    '</svg>',
+  city:
+    '<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+    '<rect width="400" height="150" fill="#1b2a44"/><circle cx="52" cy="32" r="14" fill="#f6e3ac"/>' +
+    '<g fill="#2c4568"><rect x="18" y="66" width="42" height="84"/><rect x="150" y="52" width="48" height="98"/>' +
+    '<rect x="300" y="60" width="44" height="90"/></g>' +
+    '<g fill="#3a5a86"><rect x="70" y="84" width="38" height="66"/><rect x="212" y="78" width="40" height="72"/>' +
+    '<rect x="352" y="88" width="36" height="62"/></g>' +
+    '<path d="M262 150 L282 66 L302 150Z" fill="#c99a2e"/><rect x="278" y="44" width="8" height="26" fill="#c99a2e"/>' +
+    '<g fill="#ffd97a"><rect x="28" y="78" width="7" height="7"/><rect x="44" y="96" width="7" height="7"/>' +
+    '<rect x="162" y="66" width="7" height="7"/><rect x="178" y="88" width="7" height="7"/>' +
+    '<rect x="222" y="92" width="7" height="7"/><rect x="312" y="76" width="7" height="7"/></g></svg>',
+  house:
+    '<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+    '<rect width="400" height="150" fill="#f3e2c2"/><circle cx="348" cy="34" r="18" fill="#f0a832"/>' +
+    '<path d="M0 132 H400 V150 H0Z" fill="#7fae5a"/>' +
+    '<rect x="140" y="74" width="120" height="60" fill="#fff7e8"/>' +
+    '<path d="M128 76 L200 34 L272 76Z" fill="#b5502e"/>' +
+    '<rect x="188" y="100" width="24" height="34" fill="#7a4a28"/>' +
+    '<rect x="154" y="88" width="20" height="18" fill="#9fd0e8"/><rect x="226" y="88" width="20" height="18" fill="#9fd0e8"/>' +
+    '<path d="M84 134 L104 88 L124 134Z" fill="#4c8a3f"/><path d="M282 134 L300 96 L318 134Z" fill="#4c8a3f"/></svg>',
+  vault:
+    '<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+    '<rect width="400" height="150" fill="#141a2e"/>' +
+    '<g stroke="#2c3a63" stroke-width="1"><path d="M0 38H400M0 76H400M0 114H400M66 0V150M133 0V150M266 0V150M333 0V150"/></g>' +
+    '<rect x="158" y="66" width="84" height="62" rx="12" fill="#e8b13c"/>' +
+    '<path d="M176 66 V52 a24 24 0 0 1 48 0 V66" fill="none" stroke="#e8b13c" stroke-width="11"/>' +
+    '<circle cx="200" cy="92" r="10" fill="#141a2e"/><rect x="195" y="96" width="10" height="16" rx="4" fill="#141a2e"/></svg>',
+  unlock:
+    '<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+    '<rect width="400" height="150" fill="#221636"/>' +
+    '<circle cx="162" cy="75" r="34" fill="none" stroke="#b78ae8" stroke-width="13"/>' +
+    '<path d="M190 96 L268 132" stroke="#b78ae8" stroke-width="13" stroke-linecap="round"/>' +
+    '<path d="M238 118 L262 98M258 128 L284 106" stroke="#b78ae8" stroke-width="11" stroke-linecap="round"/>' +
+    '<g fill="#e6d5ff"><circle cx="70" cy="36" r="3"/><circle cx="330" cy="42" r="3"/><circle cx="300" cy="110" r="2.5"/><circle cx="96" cy="118" r="2.5"/></g></svg>',
+  ai:
+    '<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+    '<rect width="400" height="150" fill="#0f2b33"/>' +
+    '<rect x="66" y="34" width="180" height="46" rx="16" fill="#1d7a8c"/>' +
+    '<path d="M96 80 L88 102 L124 80Z" fill="#1d7a8c"/>' +
+    '<rect x="168" y="86" width="168" height="42" rx="16" fill="#e8f4f6"/>' +
+    '<g fill="#bfe6ee"><rect x="86" y="50" width="120" height="8" rx="4"/><rect x="86" y="64" width="84" height="8" rx="4"/></g>' +
+    '<g fill="#7fb6c2"><rect x="188" y="100" width="110" height="8" rx="4"/><rect x="188" y="113" width="70" height="8" rx="4"/></g>' +
+    '<circle cx="322" cy="40" r="7" fill="#f2d38a"/></svg>',
+  agent:
+    '<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+    '<rect width="400" height="150" fill="#17181c"/>' +
+    '<rect x="84" y="26" width="232" height="104" rx="12" fill="#22242b"/>' +
+    '<circle cx="104" cy="42" r="5" fill="#e05a4e"/><circle cx="122" cy="42" r="5" fill="#e8b13c"/><circle cx="140" cy="42" r="5" fill="#3fae74"/>' +
+    '<g font-family="monospace" font-size="17" font-weight="bold">' +
+    '<text x="104" y="82" fill="#3fae74">&lt;/&gt;</text>' +
+    '<text x="158" y="82" fill="#8ab8e8">agent.run()</text>' +
+    '<text x="104" y="110" fill="#5c6270">// plan → diff → apply</text></g></svg>'
+};
+
+var PROJECTS = [
+  {
+    id:"forest", cat:"3d", scene:"forest", status:"live",
+    name:"Forest · တောအုပ်",
+    my:"၁ ကီလိုမီတာ ပတ်လည် စူးစမ်းလို့ရတဲ့ 3D တောအုပ် — ရေတံခွန်၊ တောနက်ထဲက ရှေးဟောင်းမြို့ပျက်၊ ကျား/ဆင်/မျောက်တွေနဲ့ အချိန်နဲ့တစ်ပြေးညီ ရာသီဥတု။",
+    en:"A 1 km × 1 km explorable 3D forest — waterfall, a ruined city deep in the trees, tigers, elephants and monkeys, with real-time weather.",
+    featsMy:["မြေပုံမပါဘဲ ကိုယ်တိုင် ရှာဖွေစူးစမ်းရတဲ့ ပုံစံ","စူးစမ်းမှတ်တမ်း + သံလိုက်အိမ်မြှောင်","ဓာတ်ပုံရိုက် share/download"],
+    featsEn:["No map — discover places by walking","Exploration journal + compass","Photo capture, share & download"],
+    tags:["Three.js","WebGL","GitHub Pages"],
+    url:"https://hanhtun34.github.io/Forest-1/"
+  },
+  {
+    id:"city", cat:"3d", scene:"city", status:"private",
+    name:"3D City World",
+    my:"မြန်မာမြို့တစ်မြို့ကို အခြေခံထားတဲ့ 3D digital twin — အဆောက်အအုံတွေထဲ ဝင်ကြည့်လို့ရ၊ style ၅ မျိုး၊ ခေတ်အဆက်ဆက် ပြောင်းကြည့်လို့ရပြီး live ရာသီဥတုနဲ့ ချိတ်ထားပါတယ်။",
+    en:"A 3D digital twin of a Myanmar town — enterable buildings, five visual styles, time-travel eras and live weather.",
+    featsMy:["အဆောက်အအုံအတွင်းပိုင်းအထိ ဝင်ကြည့်နိုင်","ခရီးစဉ် ၅ ခု + live လမ်းညွှန်","နေ့/ည + ရာသီဥတု အချိန်နဲ့တစ်ပြေးညီ"],
+    featsEn:["Walk inside buildings","5 guided routes with live directions","Real-time day/night & weather"],
+    tags:["Three.js","OpenStreetMap","Live weather"]
+  },
+  {
+    id:"house", cat:"3d", scene:"house", status:"soon",
+    name:"House Builder · အိမ်ဆောက်လုပ်ရေး",
+    my:"Sims ပုံစံ 3D အိမ်ဆောက်တဲ့ app — အထပ် ၄ ထပ်အထိ၊ ပစ္စည်း ၉၀ ကျော် (ရေအိုးစင်ကနေ ခြင်ထောင်အထိ) နဲ့ အိမ်ထဲ လမ်းလျှောက်ကြည့်လို့ရပါတယ်။",
+    en:"A Sims-style 3D house builder — up to 4 floors, 90+ props down to water jars and mosquito nets, with first-person walk mode.",
+    featsMy:["နံရံ/ကြမ်းခင်း ဖိဆွဲပြီး ဆောက်နိုင်","မြန်မာအိမ်သုံး ပစ္စည်း ၁၄ မျိုး ပါ","နေ့/ည အလင်းနဲ့ ရာသီဥတု preset"],
+    featsEn:["Drag-draw walls, floors & fences","14 Myanmar household props","Day/night light & weather presets"],
+    tags:["Three.js","3D Editor","Walk mode"]
+  },
+  {
+    id:"vault", cat:"tools", scene:"vault", status:"soon",
+    name:"File Vault",
+    my:"ဖုန်းထဲမှာပဲ file တွေကို age encryption နဲ့ ပိတ်ပေးတဲ့ tool — server ကို ဘာမှ မပို့ပါဘူး။ Passphrase ရော public key နဲ့ပါ ပိတ်လို့ရပါတယ်။",
+    en:"On-device file encryption using the age format — nothing ever leaves the phone. Encrypt with a passphrase or a public key.",
+    featsMy:["ကိုယ်ပိုင် keypair ထုတ်ပေးနိုင်","Multi-file ZIP → .age တစ်ဖိုင်","ကိုယ်တိုင်စစ်ဆေးမှု ၁၈ ချက် ပါ"],
+    featsEn:["In-app keypair generation","Multi-file ZIP into one .age","Built-in 18-check self-test"],
+    tags:["age encryption","Offline","Zero upload"]
+  },
+  {
+    id:"unlock", cat:"tools", scene:"unlock", status:"soon",
+    name:"Age Unlock",
+    my:".age file တွေ ဖွင့်ဖို့ သီးသန့် tool — passphrase၊ private key၊ post-quantum key အထိ ရပြီး အပြင် network လုံးဝ မသုံးပါဘူး။",
+    en:"A decrypt-only tool for .age files — passphrase, private key and even post-quantum keys, with zero external network requests.",
+    featsMy:["Post-quantum (ML-KEM) key ပါ ဖွင့်နိုင်","ZIP အတွင်း preview/download","Wipe + auto-blur privacy"],
+    featsEn:["Post-quantum (ML-KEM) key support","In-place ZIP preview & download","Wipe + auto-blur privacy"],
+    tags:["age","Post-quantum","CSP enforced"]
+  },
+  {
+    id:"ai", cat:"ai", scene:"ai", status:"private",
+    name:"AI Studio",
+    my:"ကိုယ်ပိုင် AI chat app — Nova normal chat၊ character များ၊ document editor နဲ့ ပုံထုတ်ခြင်း ပါဝင်ပါတယ်။ ကိုယ့် API key ကိုယ်သုံးတဲ့ BYOK ပုံစံပါ။",
+    en:"A personal AI chat app — Nova plain chat, characters, a document editor and image generation, bring-your-own-key.",
+    featsMy:["Auto-Memory + Automation Manager","Word/PDF document ပြင်ဆင်နိုင်","Model အများကြီး ရွေးသုံးနိုင်"],
+    featsEn:["Auto-Memory + Automation Manager","Word/PDF document editing","Many switchable models"],
+    tags:["Gemini","BYOK","Document editor"]
+  },
+  {
+    id:"agent", cat:"ai", scene:"agent", status:"private",
+    name:"Agent Studio",
+    my:"ဖုန်းပေါ်က code editor + AI agent — plan နဲ့ diff ကို အရင်ပြပြီး အတည်ပြုမှ ပြင်ပေးပါတယ်။ Live preview နဲ့ ZIP export ပါပါတယ်။",
+    en:"A phone-based code editor with an AI agent — plan and diff first, applied only after approval. Live preview and ZIP export included.",
+    featsMy:["Template ၁၅ ခု + project health check","Focus ဖိုင်ရွေးပြီး agent စေခိုင်းနိုင်","Snapshot + backup export/import"],
+    featsEn:["15 templates + project health check","Focus-file agent runs","Snapshots + full backup"],
+    tags:["Code editor","AI agent","Live preview"]
+  }
+];
+
+var lang = "my";
+var STATUS = {
+  live:   { my:"● GitHub Pages မှာ Live", en:"● Live on GitHub Pages" },
+  soon:   { my:"Pages တင်ရန် အဆင်သင့်", en:"Ready for Pages" },
+  private:{ my:"ကိုယ်ပိုင် · Private", en:"Personal · Private" }
+};
+var OPEN = { my:"ဖွင့်ကြည့်ရန် ↗", en:"Open live site ↗" };
+var NOTYET = { my:"မကြာမီ public တင်ပါမယ်", en:"Going public soon" };
+var PRIV = { my:"ကိုယ်ပိုင်အသုံးအတွက်သာ", en:"Personal use only" };
+
+function render(){
+  var grid = document.getElementById("grid");
+  grid.innerHTML = PROJECTS.map(function(p){
+    var feats = (lang === "my" ? p.featsMy : p.featsEn).map(function(f){
+      return "<li>" + f + "</li>";
+    }).join("");
+    var tags = p.tags.map(function(t){ return '<span class="tag">' + t + "</span>"; }).join("");
+    var action = p.url
+      ? '<a class="open" href="' + p.url + '" target="_blank" rel="noopener">' + OPEN[lang] + "</a>"
+      : '<span class="open disabled">' + (p.status === "soon" ? NOTYET[lang] : PRIV[lang]) + "</span>";
+    return '<article class="card" data-cat="' + p.cat + '">' +
+      '<div class="scene">' + SCENES[p.scene] +
+      '<span class="badge ' + p.status + '">' + STATUS[p.status][lang] + "</span></div>" +
+      '<div class="body"><h2>' + p.name + "</h2><p>" + p[lang] + "</p>" +
+      '<ul class="feats">' + feats + "</ul>" +
+      '<div class="tags">' + tags + "</div>" + action + "</div></article>";
+  }).join("");
+  applyFilter();
+}
+
+function applyTexts(){
+  document.querySelectorAll("[data-my]").forEach(function(el){
+    el.innerHTML = el.getAttribute("data-" + lang);
+  });
+  document.documentElement.lang = lang;
+  document.getElementById("lang-my").classList.toggle("on", lang === "my");
+  document.getElementById("lang-en").classList.toggle("on", lang === "en");
+}
+
+var currentFilter = "all";
+function applyFilter(){
+  document.querySelectorAll(".card").forEach(function(c){
+    c.hidden = currentFilter !== "all" && c.getAttribute("data-cat") !== currentFilter;
+  });
+}
+
+document.querySelectorAll(".filters button").forEach(function(b){
+  b.addEventListener("click", function(){
+    document.querySelectorAll(".filters button").forEach(function(x){ x.classList.remove("on"); });
+    b.classList.add("on");
+    currentFilter = b.getAttribute("data-filter");
+    applyFilter();
+  });
+});
+document.getElementById("lang-my").addEventListener("click", function(){ lang = "my"; applyTexts(); render(); });
+document.getElementById("lang-en").addEventListener("click", function(){ lang = "en"; applyTexts(); render(); });
+
+applyTexts();
+render();
+</script>
+</body>
+</html>
