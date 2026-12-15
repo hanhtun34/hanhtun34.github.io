@@ -143,8 +143,8 @@
     <div class="toprow">
       <div class="handle">github.com/<b>hanhtun34</b></div>
       <div class="lang" role="group" aria-label="Language">
-        <button id="lang-my" class="on" type="button">မြန်မာ</button>
-        <button id="lang-en" type="button">English</button>
+        <button id="lang-my" class="on" type="button" aria-pressed="true">မြန်မာ</button>
+        <button id="lang-en" type="button" aria-pressed="false">English</button>
       </div>
     </div>
     <h1 data-my="ဖုန်းတစ်လုံးတည်းနဲ့ <span class='hl'>တည်ဆောက်ထားတဲ့</span> project များ"
@@ -168,10 +168,10 @@
   </header>
 
   <nav class="filters" aria-label="Filter projects">
-    <button type="button" class="on" data-filter="all" data-my="အားလုံး" data-en="All"></button>
-    <button type="button" data-filter="3d" data-my="3D ကမ္ဘာများ" data-en="3D Worlds"></button>
-    <button type="button" data-filter="tools" data-my="Privacy Tools" data-en="Privacy Tools"></button>
-    <button type="button" data-filter="ai" data-my="AI Apps" data-en="AI Apps"></button>
+    <button type="button" class="on" data-filter="all" aria-pressed="true" data-my="အားလုံး" data-en="All"></button>
+    <button type="button" data-filter="3d" aria-pressed="false" data-my="3D ကမ္ဘာများ" data-en="3D Worlds"></button>
+    <button type="button" data-filter="tools" aria-pressed="false" data-my="Privacy Tools" data-en="Privacy Tools"></button>
+    <button type="button" data-filter="ai" aria-pressed="false" data-my="AI Apps" data-en="AI Apps"></button>
   </nav>
 
   <main class="grid" id="grid"></main>
@@ -194,8 +194,8 @@
         <div class="num">2</div>
         <div>
           <h3><a href="https://hanhtun34.github.io/ai-studio-demo/" target="_blank" rel="noopener">AI Studio Demo ↗</a> · <span class="done" data-my="Live ✓" data-en="Live ✓"></span></h3>
-          <p data-my="Server မပါတဲ့ public demo version ကို GitHub Pages မှာ တင်ထားပြီးပါပြီ။ သုံးသူက ကိုယ့် Gemini key ကိုယ်ထည့်သုံးရပြီး key နဲ့ chat တွေက သူ့ browser ထဲမှာပဲ ရှိပါတယ်။"
-             data-en="The server-free public demo is now live on GitHub Pages. Visitors bring their own Gemini key, and keys and chats stay in their own browser."></p>
+          <p data-my="Public demo version ကို GitHub Pages မှာ တင်ထားပြီးပါပြီ။ သုံးသူက ကိုယ့် Gemini key ကိုယ်ထည့်သုံးရပြီး key က သူ့ browser ထဲမှာပဲ ရှိပါတယ်။ Account ဝင်ထားရင်တော့ chat နဲ့ data တွေက Supabase မှာ sync ဖြစ်ပါတယ်။"
+             data-en="The public demo is live on GitHub Pages. Visitors bring their own Gemini key, which stays in their own browser; when signed in, chats and data sync via Supabase."></p>
         </div>
       </li>
       <li>
@@ -320,18 +320,18 @@ var PROJECTS = [
     name:"Forest · တောအုပ်",
     my:"၁ ကီလိုမီတာ ပတ်လည် စူးစမ်းလို့ရတဲ့ 3D တောအုပ် — ရေတံခွန်၊ တောနက်ထဲက ရှေးဟောင်းမြို့ပျက်၊ ကျား/ဆင်/မျောက်တွေနဲ့ အချိန်နဲ့တစ်ပြေးညီ ရာသီဥတု။",
     en:"A 1 km × 1 km explorable 3D forest — waterfall, a ruined city deep in the trees, tigers, elephants and monkeys, with real-time weather.",
-    featsMy:["မြေပုံမပါဘဲ ကိုယ်တိုင် ရှာဖွေစူးစမ်းရတဲ့ ပုံစံ","စူးစမ်းမှတ်တမ်း + သံလိုက်အိမ်မြှောင်","ဓာတ်ပုံရိုက် share/download"],
-    featsEn:["No map — discover places by walking","Exploration journal + compass","Photo capture, share & download"],
+    featsMy:["မြေပုံမပါဘဲ ကိုယ်တိုင် ရှာဖွေစူးစမ်းရတဲ့ ပုံစံ","စူးစမ်းမှတ်တမ်း + သံလိုက်အိမ်မြှောင်","Account sync + ဓာတ်ပုံ share/download"],
+    featsEn:["No map — discover places by walking","Exploration journal + compass","Account sync + photo share/download"],
     tags:["Three.js","WebGL","GitHub Pages"],
     url:"https://hanhtun34.github.io/Forest-1/"
   },
   {
     id:"aidemo", cat:"ai", scene:"aidemo", status:"live",
     name:"AI Studio Demo",
-    my:"လူတိုင်း စမ်းသုံးလို့ရတဲ့ public AI chat demo — ကိုယ့် Gemini API key ကိုယ်ထည့်သုံးရတဲ့ BYOK ပုံစံဖြစ်ပြီး key နဲ့ chat တွေက သုံးသူရဲ့ browser ထဲမှာပဲ ရှိပါတယ်။",
-    en:"A public AI chat demo anyone can try — bring your own Gemini API key (BYOK); your key and chats stay in your own browser.",
-    featsMy:["Nova + character ၄ ခု","Streaming အဖြေ + markdown","Chat backup export/import (key မပါ)"],
-    featsEn:["Nova + 4 characters","Streaming replies + markdown","Chat backup export/import (no key)"],
+    my:"လူတိုင်း စမ်းသုံးလို့ရတဲ့ public AI chat demo — ကိုယ့် Gemini API key ကိုယ်ထည့်သုံးရတဲ့ BYOK ပုံစံပါ။ Account ဝင်ထားရင် chat နဲ့ data တွေက Supabase မှာ sync ဖြစ်ပြီး Gemini key ကတော့ သုံးသူရဲ့ browser ထဲမှာပဲ ရှိပါတယ်။",
+    en:"A public AI chat demo anyone can try — bring your own Gemini API key (BYOK). When signed in, chats and data sync via Supabase, while the Gemini key stays in your own browser.",
+    featsMy:["Nova + character များ","Mini game ၄ ခု (level ၄၀)","Account sync (key မပါ sync)"],
+    featsEn:["Nova + characters","4 mini games (40 levels)","Account sync (key never synced)"],
     tags:["Gemini","BYOK","GitHub Pages"],
     url:"https://hanhtun34.github.io/ai-studio-demo/"
   },
@@ -428,6 +428,8 @@ function applyTexts(){
   document.documentElement.lang = lang;
   document.getElementById("lang-my").classList.toggle("on", lang === "my");
   document.getElementById("lang-en").classList.toggle("on", lang === "en");
+  document.getElementById("lang-my").setAttribute("aria-pressed", lang === "my" ? "true" : "false");
+  document.getElementById("lang-en").setAttribute("aria-pressed", lang === "en" ? "true" : "false");
 }
 
 var currentFilter = "all";
@@ -439,8 +441,10 @@ function applyFilter(){
 
 document.querySelectorAll(".filters button").forEach(function(b){
   b.addEventListener("click", function(){
-    document.querySelectorAll(".filters button").forEach(function(x){ x.classList.remove("on"); });
-    b.classList.add("on");
+    document.querySelectorAll(".filters button").forEach(function(x){
+      x.classList.remove("on"); x.setAttribute("aria-pressed", "false");
+    });
+    b.classList.add("on"); b.setAttribute("aria-pressed", "true");
     currentFilter = b.getAttribute("data-filter");
     applyFilter();
   });
