@@ -123,6 +123,7 @@
   }
   .steps li.warn .num{background:var(--amber);color:#fff}
   .steps h3{margin:2px 0 2px;font-size:1.05rem}
+  .steps h3 a{color:var(--accent);text-decoration:none;padding:6px 0}
   .steps p{margin:0;color:var(--muted);font-size:.93rem}
   .done{color:var(--accent);font-weight:700}
 
@@ -152,14 +153,16 @@
        data-my="3D ကမ္ဘာတွေ၊ encryption tool တွေနဲ့ AI app တွေကို ဖုန်းပေါ်မှာပဲ ဒီဇိုင်းဆွဲ၊ စမ်းသပ်၊ upgrade လုပ်နေပါတယ်။ အောက်မှာ project အားလုံးကို တစ်နေရာတည်း စုပြထားပါတယ် — live ဖြစ်နေတာတွေကို တန်းဖွင့်ကြည့်လို့ရပါတယ်။"
        data-en="3D worlds, encryption tools and AI apps — designed, tested and upgraded entirely on a phone. Everything lives in one place below, and the live ones open right away."></p>
     <div class="stats">
-      <div class="stat"><b>7</b><span data-my="Project စုစုပေါင်း" data-en="Projects"></span></div>
-      <div class="stat"><b>1</b><span data-my="GitHub Pages မှာ live" data-en="Live on GitHub Pages"></span></div>
+      <div class="stat"><b>8</b><span data-my="Project စုစုပေါင်း" data-en="Projects"></span></div>
+      <div class="stat"><b>2</b><span data-my="GitHub Pages မှာ live" data-en="Live on GitHub Pages"></span></div>
       <div class="stat"><b>3</b><span data-my="3D ကမ္ဘာ" data-en="3D worlds"></span></div>
       <div class="stat"><b>2</b><span data-my="Privacy tool" data-en="Privacy tools"></span></div>
     </div>
     <div class="cta">
       <a class="btn primary" href="https://hanhtun34.github.io/Forest-1/" target="_blank" rel="noopener"
          data-my="🌳 Forest ကို ဖွင့်ကြည့်ရန်" data-en="🌳 Open Forest"></a>
+      <a class="btn" href="https://hanhtun34.github.io/ai-studio-demo/" target="_blank" rel="noopener"
+         data-my="💬 AI Studio Demo ဖွင့်ရန်" data-en="💬 Open AI Studio Demo"></a>
       <a class="btn" href="https://github.com/hanhtun34" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
   </header>
@@ -190,13 +193,21 @@
       <li>
         <div class="num">2</div>
         <div>
+          <h3><a href="https://hanhtun34.github.io/ai-studio-demo/" target="_blank" rel="noopener">AI Studio Demo ↗</a> · <span class="done" data-my="Live ✓" data-en="Live ✓"></span></h3>
+          <p data-my="Server မပါတဲ့ public demo version ကို GitHub Pages မှာ တင်ထားပြီးပါပြီ။ သုံးသူက ကိုယ့် Gemini key ကိုယ်ထည့်သုံးရပြီး key နဲ့ chat တွေက သူ့ browser ထဲမှာပဲ ရှိပါတယ်။"
+             data-en="The server-free public demo is now live on GitHub Pages. Visitors bring their own Gemini key, and keys and chats stay in their own browser."></p>
+        </div>
+      </li>
+      <li>
+        <div class="num">3</div>
+        <div>
           <h3>File Vault + Age Unlock</h3>
           <p data-my="Static tool တွေမို့ Pages မှာ အပြည့်အဝ အလုပ်လုပ်ပါတယ်။ တခြားသူတွေအတွက်လည်း တကယ် အသုံးဝင်တဲ့ privacy tool တွေပါ။"
              data-en="Fully static, so they run perfectly on Pages — and genuinely useful privacy tools for anyone."></p>
         </div>
       </li>
       <li>
-        <div class="num">3</div>
+        <div class="num">4</div>
         <div>
           <h3>House Builder</h3>
           <p data-my="3D builder ကို လူတိုင်း စမ်းကြည့်လို့ရအောင် တင်ပါမယ်။ Server မှာ design သိမ်းတဲ့ feature ကတော့ Pages မှာ မရဘဲ ဖုန်းထဲမှာပဲ သိမ်းရပါမယ်။"
@@ -214,9 +225,9 @@
       <li class="warn">
         <div class="num">✕</div>
         <div>
-          <h3 data-my="AI Studio + Agent Studio — public မတင်ပါ" data-en="AI Studio + Agent Studio — staying private"></h3>
-          <p data-my="Server လိုအပ်ပြီး API key တွေ သိမ်းထားတာမို့ public တင်လို့ မရပါဘူး။ ကိုယ်ပိုင်အသုံးအတွက်ပဲ ထားပါတယ်။"
-             data-en="They need a server and hold API keys, so they can't go public. Personal use only."></p>
+          <h3 data-my="AI Studio (အပြည့်အစုံ) + Agent Studio — public မတင်ပါ" data-en="Full AI Studio + Agent Studio — staying private"></h3>
+          <p data-my="အပြည့်အစုံ version တွေက server လိုအပ်ပြီး API key တွေ သိမ်းထားတာမို့ public တင်လို့ မရပါဘူး။ Public မှာရှိတာက သီးသန့် demo version ပဲဖြစ်ပြီး အပြည့်အစုံ app တွေကတော့ ကိုယ်ပိုင်အသုံးအတွက်ပဲ private ထားပါတယ်။"
+             data-en="The full versions need a server and hold API keys, so they can't go public. Only the separate demo version is public; the full apps stay private for personal use."></p>
         </div>
       </li>
     </ol>
@@ -282,6 +293,16 @@ var SCENES = {
     '<g fill="#bfe6ee"><rect x="86" y="50" width="120" height="8" rx="4"/><rect x="86" y="64" width="84" height="8" rx="4"/></g>' +
     '<g fill="#7fb6c2"><rect x="188" y="100" width="110" height="8" rx="4"/><rect x="188" y="113" width="70" height="8" rx="4"/></g>' +
     '<circle cx="322" cy="40" r="7" fill="#f2d38a"/></svg>',
+  aidemo:
+    '<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+    '<rect width="400" height="150" fill="#1d1b4b"/>' +
+    '<g fill="#3730a3"><circle cx="52" cy="128" r="34"/><circle cx="356" cy="18" r="28"/></g>' +
+    '<rect x="108" y="30" width="184" height="82" rx="20" fill="#6d5df6"/>' +
+    '<path d="M146 112 L138 136 L178 112Z" fill="#6d5df6"/>' +
+    '<g fill="#e6e2ff"><rect x="132" y="54" width="104" height="9" rx="4.5"/>' +
+    '<rect x="132" y="72" width="72" height="9" rx="4.5"/></g>' +
+    '<path d="M262 44 l4.5 11.5 L278 60 l-11.5 4.5 L262 76 l-4.5-11.5 L246 60 l11.5-4.5Z" fill="#f2d38a"/>' +
+    '<g fill="#a5b4fc"><circle cx="84" cy="44" r="3"/><circle cx="322" cy="104" r="3"/><circle cx="300" cy="126" r="2.5"/></g></svg>',
   agent:
     '<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
     '<rect width="400" height="150" fill="#17181c"/>' +
@@ -303,6 +324,16 @@ var PROJECTS = [
     featsEn:["No map — discover places by walking","Exploration journal + compass","Photo capture, share & download"],
     tags:["Three.js","WebGL","GitHub Pages"],
     url:"https://hanhtun34.github.io/Forest-1/"
+  },
+  {
+    id:"aidemo", cat:"ai", scene:"aidemo", status:"live",
+    name:"AI Studio Demo",
+    my:"လူတိုင်း စမ်းသုံးလို့ရတဲ့ public AI chat demo — ကိုယ့် Gemini API key ကိုယ်ထည့်သုံးရတဲ့ BYOK ပုံစံဖြစ်ပြီး key နဲ့ chat တွေက သုံးသူရဲ့ browser ထဲမှာပဲ ရှိပါတယ်။",
+    en:"A public AI chat demo anyone can try — bring your own Gemini API key (BYOK); your key and chats stay in your own browser.",
+    featsMy:["Nova + character ၄ ခု","Streaming အဖြေ + markdown","Chat backup export/import (key မပါ)"],
+    featsEn:["Nova + 4 characters","Streaming replies + markdown","Chat backup export/import (no key)"],
+    tags:["Gemini","BYOK","GitHub Pages"],
+    url:"https://hanhtun34.github.io/ai-studio-demo/"
   },
   {
     id:"city", cat:"3d", scene:"city", status:"private",
